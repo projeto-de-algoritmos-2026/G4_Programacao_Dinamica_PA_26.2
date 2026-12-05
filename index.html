@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arbitragem de Câmbio com Bellman-Ford</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Arbitragem de Câmbio</h1>
+      <p class="subtitle">Detectando ciclos de lucro entre moedas com o algoritmo de Bellman-Ford</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card intro">
+      <h2>O problema</h2>
+      <p>
+        Uma <strong>arbitragem</strong> acontece quando uma sequência de trocas de moeda, começando e
+        terminando na mesma moeda, devolve mais dinheiro do que você tinha no início.
+        Por exemplo: trocar reais por dólares, dólares por euros e euros de volta por reais
+        e terminar com mais reais do que tinha.
+      </p>
+      <h3>Como o problema vira um grafo</h3>
+      <ul>
+        <li>Cada <strong>moeda</strong> é um vértice.</li>
+        <li>Cada <strong>cotação</strong> "1 A = r B" é uma aresta A → B com peso <code>−ln(r)</code>.</li>
+        <li>
+          Ao longo de um caminho, as taxas se <em>multiplicam</em>; com o logaritmo, os pesos se
+          <em>somam</em>. Um ciclo com produto das taxas maior que 1 (lucro) tem soma dos pesos
+          menor que 0: é um <strong>ciclo negativo</strong>.
+        </li>
+        <li>O algoritmo de <strong>Bellman-Ford</strong> funciona com pesos negativos e sabe detectar ciclos negativos.</li>
+      </ul>
+    </section>
+
+    <section class="card placeholder">
+      <h2>Em construção</h2>
+      <p>A interface interativa será adicionada nas próximas versões.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      Projeto didático de Projeto e Análise de Algoritmos. As cotações usadas são fictícias.
+    </div>
+  </footer>
+</body>
+</html>
