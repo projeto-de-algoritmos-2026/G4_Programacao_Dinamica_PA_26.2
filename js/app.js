@@ -16,7 +16,12 @@
     startCurrency: document.getElementById('start-currency'),
     amount: document.getElementById('amount'),
     detectBtn: document.getElementById('detect-btn'),
+<<<<<<< HEAD
     result: document.getElementById('result')
+=======
+    result: document.getElementById('result'),
+    graph: document.getElementById('graph')
+>>>>>>> 07b0f8e (feat: adiciona visualização do grafo de moedas em SVG)
   };
 
   // ---------------------------------------------------------------
@@ -129,12 +134,25 @@
   function clearResult() {
     els.result.innerHTML = '';
     els.result.className = 'result';
+<<<<<<< HEAD
+=======
+    drawGraph(null);
+  }
+
+  /** Redesenha o grafo, destacando um caminho (ou nada, se highlight for null). */
+  function drawGraph(highlight) {
+    Graph.render(els.graph, state.currencies, state.rates, highlight);
+>>>>>>> 07b0f8e (feat: adiciona visualização do grafo de moedas em SVG)
   }
 
   function detect() {
     const start = Number(els.startCurrency.value);
     const result = Algorithms.findArbitrage(state.rates, start);
     renderResult(result, start);
+<<<<<<< HEAD
+=======
+    drawGraph(result.found ? { path: result.cycle, type: 'cycle' } : null);
+>>>>>>> 07b0f8e (feat: adiciona visualização do grafo de moedas em SVG)
   }
 
   function renderResult(result, start) {

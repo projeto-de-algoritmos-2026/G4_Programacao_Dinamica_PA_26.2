@@ -88,7 +88,12 @@ As cotações podem ser editadas diretamente na tabela da página.
 3. Clique em **Detectar arbitragem**. Se houver um ciclo negativo, a página mostra:
    - a sequência de trocas (ex.: `BRL → EUR → JPY → BRL`);
    - o produto das taxas e o lucro percentual por volta;
+<<<<<<< HEAD
    - a simulação do saldo a cada troca.
+=======
+   - a simulação do saldo a cada troca;
+   - o ciclo destacado no **grafo de moedas**, com a ordem das trocas.
+>>>>>>> 07b0f8e (feat: adiciona visualização do grafo de moedas em SVG)
 
 ## Como executar
 
@@ -110,9 +115,17 @@ arbitragem-cambio/
 ├── js/
 │   ├── algorithms.js # Bellman-Ford + detecção de ciclo negativo
 │   ├── data.js       # cenários de exemplo (cotações fictícias)
+<<<<<<< HEAD
+=======
+│   ├── graph.js      # desenho do grafo em SVG
+>>>>>>> 07b0f8e (feat: adiciona visualização do grafo de moedas em SVG)
 │   ├── app.js        # interface: cenários, cotações e resultado
 │   └── tests.js      # testes automáticos
 └── README.md
 ```
 
+<<<<<<< HEAD
 > Projeto em desenvolvimento: a próxima versão adiciona a visualização do grafo.
+=======
+> Projeto em desenvolvimento: a próxima versão adiciona o passo a passo do algoritmo e a melhor rota de conversão.
+>>>>>>> 07b0f8e (feat: adiciona visualização do grafo de moedas em SVG)

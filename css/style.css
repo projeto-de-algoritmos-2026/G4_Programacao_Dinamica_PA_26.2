@@ -388,3 +388,133 @@ code {
 .profit strong {
   color: var(--success);
 }
+<<<<<<< HEAD
+=======
+
+/* ---------- Grafo (SVG) ---------- */
+
+.graph-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.graph {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+}
+
+.graph .edge {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 1.2;
+  opacity: 0.35;
+}
+
+.graph .edge:hover {
+  opacity: 1;
+  stroke-width: 2.5;
+}
+
+.graph .edge-cycle {
+  stroke: var(--success);
+  stroke-width: 3;
+  opacity: 1;
+}
+
+.graph .edge-route {
+  stroke: var(--primary);
+  stroke-width: 3;
+  opacity: 1;
+}
+
+.graph .arrow-default {
+  fill: var(--text-muted);
+  opacity: 0.6;
+}
+
+.graph .arrow-cycle {
+  fill: var(--success);
+}
+
+.graph .arrow-route {
+  fill: var(--primary);
+}
+
+.graph .node circle {
+  fill: var(--bg-card);
+  stroke: var(--text-muted);
+  stroke-width: 2;
+}
+
+.graph .node text {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 14px;
+  fill: var(--text);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.graph .node-cycle circle {
+  stroke: var(--success);
+  stroke-width: 3.5;
+  fill: var(--success-bg);
+}
+
+.graph .node-route circle {
+  stroke: var(--primary);
+  stroke-width: 3.5;
+}
+
+.graph .edge-label {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+  paint-order: stroke;
+  stroke: var(--bg-card);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+
+.graph .label-cycle {
+  fill: var(--success);
+}
+
+.graph .label-route {
+  fill: var(--primary);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.swatch {
+  display: inline-block;
+  width: 1.4rem;
+  height: 3px;
+  vertical-align: middle;
+  margin-right: 0.4rem;
+  border-radius: 2px;
+}
+
+.swatch-default {
+  background: var(--text-muted);
+  opacity: 0.5;
+}
+
+.swatch-cycle {
+  background: var(--success);
+}
+
+.swatch-route {
+  background: var(--primary);
+}
+>>>>>>> 07b0f8e (feat: adiciona visualização do grafo de moedas em SVG)
