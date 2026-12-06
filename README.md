@@ -70,6 +70,17 @@ V moedas, E = V·(V−1), então fica O(V³).
 **Ponto flutuante:** as comparações usam uma tolerância (`EPSILON = 1e-10`) para que erros de
 arredondamento em `−ln(r)` não criem arbitragens falsas.
 
+## Cenários de exemplo (`js/data.js`)
+
+| Cenário                         | O que mostra                                                     |
+|---------------------------------|------------------------------------------------------------------|
+| Exemplo de livro (3 moedas)     | Ciclo USD → EUR → GBP → USD com 0,8% de lucro, para conferir à mão |
+| Mercado equilibrado (5 moedas)  | Cotações coerentes com spread: **não** há arbitragem             |
+| Cotação cruzada distorcida      | EUR/JPY 2% fora do justo: lucro com uma triangulação             |
+| Cotações incompletas (4 moedas) | Nem todo par tem cotação: o grafo não é completo                 |
+
+As cotações podem ser editadas diretamente na tabela da página.
+
 ## Como executar
 
 Não precisa instalar nada. Basta abrir o arquivo `index.html` no navegador.
@@ -89,8 +100,10 @@ arbitragem-cambio/
 │   └── style.css     # estilos
 ├── js/
 │   ├── algorithms.js # Bellman-Ford + detecção de ciclo negativo
+│   ├── data.js       # cenários de exemplo (cotações fictícias)
+│   ├── app.js        # interface: cenários e tabela de cotações
 │   └── tests.js      # testes automáticos
 └── README.md
 ```
 
-> Projeto em desenvolvimento: as próximas versões adicionam a interface interativa.
+> Projeto em desenvolvimento: a próxima versão liga a detecção de arbitragem à interface.

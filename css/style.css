@@ -159,3 +159,99 @@ code {
   font-size: 1.1rem;
   margin-top: 0;
 }
+
+/* ---------- Formulários ---------- */
+
+.field {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-right: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.field select,
+.field input {
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--text);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.5rem 0.6rem;
+  min-width: 10rem;
+}
+
+.hint {
+  color: var(--text-muted);
+  font-size: 0.93rem;
+}
+
+/* ---------- Tabela de cotações ---------- */
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.rates-table {
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.rates-table th,
+.rates-table td {
+  border: 1px solid var(--border);
+  padding: 0.3rem;
+  text-align: center;
+}
+
+.rates-table thead th,
+.rates-table tbody th {
+  background: var(--bg);
+  font-weight: 700;
+  padding: 0.4rem 0.7rem;
+}
+
+.rates-table .corner {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.rates-table .diag {
+  color: var(--text-muted);
+  background: var(--bg);
+}
+
+.rates-table input {
+  width: 6.5rem;
+  font: inherit;
+  font-family: var(--mono);
+  font-size: 0.88rem;
+  text-align: right;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  padding: 0.3rem 0.35rem;
+}
+
+.rates-table input:hover {
+  border-color: var(--border);
+}
+
+.rates-table input:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: var(--bg-card);
+}
+
+.rates-table input.invalid {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+}
