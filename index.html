@@ -57,9 +57,20 @@
       </div>
     </section>
 
-    <section class="card placeholder">
-      <h2>Em construção</h2>
-      <p>A detecção de arbitragem será ligada à interface na próxima versão.</p>
+    <section class="card">
+      <h2>3. Detectar arbitragem</h2>
+      <div class="controls">
+        <label class="field">
+          <span>Moeda inicial (preferência)</span>
+          <select id="start-currency"></select>
+        </label>
+        <label class="field">
+          <span>Valor inicial</span>
+          <input id="amount" type="number" min="0" step="any" value="1000">
+        </label>
+        <button id="detect-btn" class="btn" type="button">Detectar arbitragem</button>
+      </div>
+      <div id="result" class="result" aria-live="polite"></div>
     </section>
   </main>
 

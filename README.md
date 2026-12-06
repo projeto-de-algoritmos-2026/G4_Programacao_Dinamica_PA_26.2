@@ -81,6 +81,15 @@ arredondamento em `−ln(r)` não criem arbitragens falsas.
 
 As cotações podem ser editadas diretamente na tabela da página.
 
+## Usando a página
+
+1. Escolha um cenário (ou edite as cotações).
+2. Escolha a moeda inicial e o valor.
+3. Clique em **Detectar arbitragem**. Se houver um ciclo negativo, a página mostra:
+   - a sequência de trocas (ex.: `BRL → EUR → JPY → BRL`);
+   - o produto das taxas e o lucro percentual por volta;
+   - a simulação do saldo a cada troca.
+
 ## Como executar
 
 Não precisa instalar nada. Basta abrir o arquivo `index.html` no navegador.
@@ -101,9 +110,9 @@ arbitragem-cambio/
 ├── js/
 │   ├── algorithms.js # Bellman-Ford + detecção de ciclo negativo
 │   ├── data.js       # cenários de exemplo (cotações fictícias)
-│   ├── app.js        # interface: cenários e tabela de cotações
+│   ├── app.js        # interface: cenários, cotações e resultado
 │   └── tests.js      # testes automáticos
 └── README.md
 ```
 
-> Projeto em desenvolvimento: a próxima versão liga a detecção de arbitragem à interface.
+> Projeto em desenvolvimento: a próxima versão adiciona a visualização do grafo.
