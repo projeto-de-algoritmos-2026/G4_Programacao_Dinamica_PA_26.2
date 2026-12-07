@@ -227,6 +227,62 @@ const Algorithms = (function () {
     return balances;
   }
 
+  /**
+   * Melhor rota de conversão de `source` para `target`: a sequência de trocas
+   * que entrega MAIS unidades da moeda de destino.
+   *
+   * Maximizar o produto das taxas = minimizar a soma de -ln(taxa), ou seja,
+   * é um problema de caminho mínimo com origem única, que é o uso clássico
+   * do Bellman-Ford.
+   *
+   * Se existir um ciclo negativo alcançável a partir da origem, a "melhor
+   * rota" não está definida: daria para passar pelo ciclo quantas vezes
+   * quisesse e aumentar o valor sem limite.
+   *
+   * @returns {{ok:boolean, reason?:string, path?:number[], rate?:number,
+   *            directRate?:number|null, cycle?:number[]|null, trace:Array}}
+   */
+  function bestConversion(rates, source, target) {
+    const n = rates.length;
+    const edges = ratesToEdges(rates);
+    const bf = bellmanFord(n, edges, source);
+
+    if (bf.hasNegativeCycle) {
+      return {
+        ok: false,
+        reason: 'negative-cycle',
+        cycle: extractCycle(bf.pred, bf.lastRelaxed, n),
+        edges: edges,
+        trace: bf.trace
+      };
+    }
+
+    if (bf.dist[target] === Infinity) {
+      return { ok: false, reason: 'unreachable', edges: edges, trace: bf.trace };
+    }
+
+    // Reconstrói o caminho seguindo os predecessores a partir do destino.
+    const path = [];
+    for (let v = target; v !== -1 && path.length <= n; v = bf.pred[v]) {
+      path.push(v);
+      if (v === source) break;
+    }
+    path.reverse();
+
+    let rate = 1;
+    for (let k = 0; k < path.length - 1; k++) rate *= rates[path[k]][path[k + 1]];
+
+    const direct = rates[source][target];
+    return {
+      ok: true,
+      path: path,
+      rate: rate,
+      directRate: typeof direct === 'number' && direct > 0 ? direct : null,
+      edges: edges,
+      trace: bf.trace
+    };
+  }
+
   return {
     EPSILON,
     ratesToEdges,
@@ -235,7 +291,8 @@ const Algorithms = (function () {
     findNegativeCycle,
     rotateCycle,
     findArbitrage,
-    simulateCycle
+    simulateCycle,
+    bestConversion
   };
 })();
 

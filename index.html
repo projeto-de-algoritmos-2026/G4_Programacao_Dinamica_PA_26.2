@@ -71,15 +71,38 @@
         <button id="detect-btn" class="btn" type="button">Detectar arbitragem</button>
       </div>
       <div id="result" class="result" aria-live="polite"></div>
-<<<<<<< HEAD
-=======
+    </section>
+
+    <section class="card">
+      <h2>4. Melhor rota de conversão</h2>
+      <p class="hint">
+        Às vezes trocar por uma moeda intermediária rende mais do que a cotação direta.
+        Aqui o Bellman-Ford roda a partir de <strong>uma origem</strong> e procura o caminho de
+        menor soma de pesos, que é o de maior produto das taxas.
+      </p>
+      <div class="controls">
+        <label class="field">
+          <span>De</span>
+          <select id="route-from"></select>
+        </label>
+        <label class="field">
+          <span>Para</span>
+          <select id="route-to"></select>
+        </label>
+        <label class="field">
+          <span>Valor</span>
+          <input id="route-amount" type="number" min="0" step="any" value="1000">
+        </label>
+        <button id="route-btn" class="btn" type="button">Calcular melhor rota</button>
+      </div>
+      <div id="route-result" class="result" aria-live="polite"></div>
     </section>
 
     <section class="card">
       <h2>Grafo de moedas</h2>
       <p class="hint">
         Cada seta é uma cotação (passe o mouse para ver a taxa). Depois da detecção, o ciclo de
-        arbitragem aparece destacado, com a ordem das trocas.
+        arbitragem (ou a melhor rota) aparece destacado, com a ordem das trocas.
       </p>
       <div class="graph-wrap">
         <svg id="graph" class="graph" role="img" aria-label="Grafo das cotações entre moedas"></svg>
@@ -87,8 +110,13 @@
       <div class="legend">
         <span><i class="swatch swatch-default"></i>cotação</span>
         <span><i class="swatch swatch-cycle"></i>ciclo de arbitragem</span>
+        <span><i class="swatch swatch-route"></i>melhor rota</span>
       </div>
->>>>>>> 07b0f8e (feat: adiciona visualização do grafo de moedas em SVG)
+    </section>
+
+    <section class="card">
+      <h2>Passo a passo do Bellman-Ford</h2>
+      <div id="trace"></div>
     </section>
   </main>
 

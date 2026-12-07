@@ -150,6 +150,51 @@
   });
 
   // ---------------------------------------------------------------
+  // Melhor rota de conversão (Bellman-Ford com origem única)
+  // ---------------------------------------------------------------
+
+  // 0 = USD, 1 = EUR, 2 = GBP (sem arbitragem)
+  const routeRates = [
+    [null, 0.9, 0.8],
+    [1.0, null, 0.85],
+    [1.2, 1.15, null]
+  ];
+
+  test('Melhor rota encontra caminho indireto melhor que o direto', () => {
+    const r = A.bestConversion(routeRates, 0, 1);
+    assert(r.ok, 'deveria encontrar rota');
+    assert(JSON.stringify(r.path) === '[0,2,1]', 'rota: ' + r.path);
+    assertClose(r.rate, 0.8 * 1.15, 1e-12, 'taxa efetiva');
+    assertClose(r.directRate, 0.9, 1e-12, 'taxa direta');
+  });
+
+  test('Melhor rota usa a cotação direta quando ela é a melhor', () => {
+    const r = A.bestConversion(routeRates, 2, 0);
+    assert(r.ok && JSON.stringify(r.path) === '[2,0]', 'rota: ' + r.path);
+  });
+
+  test('Melhor rota informa destino inalcançável', () => {
+    const rates = [
+      [null, 2, null],
+      [0.4, null, null],
+      [null, null, null]
+    ];
+    const r = A.bestConversion(rates, 0, 2);
+    assert(!r.ok && r.reason === 'unreachable', 'deveria ser inalcançável');
+  });
+
+  test('Melhor rota não é definida com ciclo negativo alcançável', () => {
+    const rates = [
+      [null, 0.9, 0.7],
+      [1.1, null, 0.8],
+      [1.4, 1.24, null]
+    ];
+    const r = A.bestConversion(rates, 0, 2);
+    assert(!r.ok && r.reason === 'negative-cycle', 'deveria detectar o ciclo');
+    assertValidNegativeCycle(r.cycle, r.edges);
+  });
+
+  // ---------------------------------------------------------------
   // Saída
   // ---------------------------------------------------------------
 
