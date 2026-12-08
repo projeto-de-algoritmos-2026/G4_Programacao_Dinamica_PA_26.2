@@ -67,11 +67,7 @@ Ao abrir `index.html`, a investigação segue estas etapas:
 
 ## Vídeo da Apresentação
 
-Em breve.
-
-<!-- Quando o vídeo estiver pronto, troque "Em breve." por:
-[Assista no YouTube](https://youtu.be/ID_DO_VIDEO)
--->
+[Assista no YouTube](https://youtu.be/IeYuO2sZwXc)
 
 ## Outros
 
